@@ -1,0 +1,162 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11/30 ヨウさん</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0F1613;overflow:hidden;font-family:'Noto Sans JP','Hiragino Sans',sans-serif;}
+body{counter-reset:page;}
+p,h1,h2,h3{margin:0;} table{border-collapse:collapse;}
+x-shape{display:block;clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%);}
+x-icon{display:block;border-radius:50%;background:currentColor;}
+#deck{position:fixed;inset:0;}
+.frame{position:absolute;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .35s ease;}
+.frame.on{opacity:1;pointer-events:auto;}
+.frame section{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;}
+body.grid{overflow:auto;}
+body.grid #deck{position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;padding:16px;}
+body.grid .frame{position:relative;opacity:1;pointer-events:auto;aspect-ratio:16/9;border-radius:10px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4);}
+.on section .card,.on section .row,.on section .step,.on section .bar{animation:rise 450ms ease-out both;}
+#hud{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;align-items:center;color:#A9B5AE;font-size:14px;opacity:.0;transition:opacity .3s;}
+body:hover #hud,#hud.show{opacity:1;}
+#hud button{background:#1F3329;color:#F3EEE2;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer;}
+#bar{position:fixed;left:0;bottom:0;height:3px;background:#C8922E;transition:width .3s;}
+body.grid #bar{display:none;}
+section { counter-increment: page; box-sizing: border-box; padding: 128px 128px 160px; background: #F6F3EC; color: #1C2B27; font-family: 'Noto Sans JP', 'Hiragino Sans', Arial, sans-serif; display: flex; flex-direction: column; gap: 32px; }
+section.dark { background: #16261F; color: #F3EEE2; }
+section.gold { background: #E2B04A; color: #1C2B27; }
+section.center { justify-content: center; }
+
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 3px; color: #8C5E12; }
+.dark .eyebrow { color: #E2B04A; }
+.gold .eyebrow { color: #4A3208; }
+h1 { font-size: 120px; font-weight: 900; line-height: 1.15; }
+h2 { font-size: 64px; font-weight: 900; line-height: 1.25; }
+h3 { font-size: 32px; font-weight: 700; line-height: 1.4; }
+.lead { font-size: 44px; font-weight: 700; line-height: 1.4; }
+.dark .lead { color: #E2B04A; }
+.sub { font-size: 32px; line-height: 1.5; color: #4A5550; }
+.dark .sub { color: #BFCBC4; }
+.sub b { color: #1C2B27; }
+
+.foot { position: absolute; left: 128px; top: 952px; width: 1300px; font-size: 24px; color: #5E6863; }
+.pg { position: absolute; left: 1592px; top: 952px; width: 200px; font-size: 24px; color: #5E6863; text-align: right; font-family: 'Space Grotesk', Arial, sans-serif; }
+.pg::before { content: counter(page); }
+.dark .foot { color: #A9B5AE; }
+.dark .pg { color: #A9B5AE; }
+.gold .foot { color: #4A3208; }
+.gold .pg { color: #4A3208; }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.card { background: #FFFDF8; border: 2px solid #E3DBCA; border-radius: 24px; padding: 36px 40px; display: flex; flex-direction: column; gap: 14px; }
+.card.hi { border: 4px solid #C8922E; }
+.card.dk { background: #16261F; border: 2px solid #16261F; color: #F3EEE2; }
+.card .lbl { font-size: 24px; font-weight: 700; letter-spacing: 2px; color: #8C5E12; }
+.card.dk .lbl { color: #E2B04A; }
+.card .txt { font-size: 32px; line-height: 1.5; }
+.card .note { font-size: 24px; line-height: 1.5; color: #5E6863; }
+.card.dk .note { color: #BFCBC4; }
+
+.numrow { display: flex; align-items: flex-end; gap: 12px; }
+.num { font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 120px; font-weight: 700; line-height: 1; }
+.unit { font-size: 44px; font-weight: 700; line-height: 1.3; }
+.mid { font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.1; }
+.arr { width: 56px; height: 28px; background: #C8922E; flex: none; }
+.numrow .arr { margin-bottom: 24px; }
+
+.rows { display: flex; flex-direction: column; }
+.row { display: flex; gap: 36px; align-items: flex-start; padding: 22px 0; border-top: 2px solid #DDD4C2; }
+.row .no { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; color: #8C5E12; width: 80px; line-height: 1.3; }
+.row .body { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.row .t { font-size: 44px; font-weight: 700; line-height: 1.3; }
+.row .s { font-size: 32px; line-height: 1.5; color: #4A5550; }
+.gold .row { border-top: 2px solid #B9862C; }
+.gold .row .no { color: #4A3208; }
+.gold .row .s { color: #3A2A0A; }
+
+.kvs { display: flex; flex-direction: column; gap: 10px; }
+.kv { display: flex; gap: 24px; align-items: flex-start; }
+.kv .k { width: 130px; flex: none; font-size: 24px; font-weight: 700; color: #8C5E12; line-height: 2; }
+.kv .v { flex: 1; font-size: 32px; line-height: 1.5; }
+
+.tag { align-self: flex-start; font-size: 24px; font-weight: 700; background: #F1DDB0; color: #5C3B06; padding: 6px 20px; border-radius: 40px; }
+.tag.warn { background: #F5D3C6; color: #7A2A10; }
+
+.flow { display: flex; align-items: center; gap: 20px; }
+.step { flex: 1; background: #FFFDF8; border: 2px solid #E3DBCA; border-radius: 24px; padding: 32px 36px; display: flex; flex-direction: column; gap: 10px; }
+.step.dk { background: #16261F; border: 2px solid #16261F; color: #F3EEE2; }
+.step .lbl { font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 2px; color: #8C5E12; }
+.step.dk .lbl { color: #E2B04A; }
+.step .txt { font-size: 32px; line-height: 1.5; font-weight: 700; }
+
+.quote { font-size: 44px; font-weight: 700; line-height: 1.45; border-left: 8px solid #C8922E; padding-left: 36px; }
+
+.bars { display: flex; flex-direction: column; gap: 24px; }
+.bar { display: flex; align-items: center; gap: 32px; }
+.bar .name { width: 280px; flex: none; font-size: 32px; font-weight: 700; }
+.bar .track { flex: 1; height: 64px; background: #E6DFD0; border-radius: 12px; overflow: hidden; display: flex; }
+.bar .fill { height: 64px; background: #16261F; }
+.bar .fill.g { background: #C8922E; }
+.bar .val { width: 220px; flex: none; font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 44px; font-weight: 700; text-align: right; }
+
+table { width: 100%; font-size: 32px; color: #1C2B27; }
+th { color: #F3EEE2; padding: 16px 24px; }
+td { padding: 16px 24px; }
+tr.hd { background: #16261F; }
+tr.z { background: #EFE8D9; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0px); } }
+.card { animation: rise 450ms ease-out both; }
+.row { animation: rise 450ms ease-out both; }
+.step { animation: rise 450ms ease-out both; }
+.bar { animation: rise 450ms ease-out both; }
+
+.tag.ok { background: #D7E9DC; color: #1F5A3A; }
+.tag.open { background: #F7E7C2; color: #5C3B06; }
+.gold .tag.open { background: #F6EBCF; color: #4A3208; }
+.row .tag { margin-top: 10px; flex: none; }
+.cols.top { align-items: start; }
+.alert { display: flex; align-items: center; gap: 24px; background: #F5D3C6; color: #7A2A10; border-radius: 20px; padding: 24px 32px; }
+.alert .ic { width: 40px; height: 40px; color: #7A2A10; flex: none; }
+.alert .at { font-size: 32px; font-weight: 700; line-height: 1.4; }
+.today { color: #1F6B45; }
+.later { color: #9A5B00; }
+.card.mute { background: #EFEBE2; border: 2px solid #E3DBCA; }
+
+.fit{display:flex;flex-direction:column;gap:32px;transform-origin:0 0;flex:none;}
+section.center .fit{gap:28px;}
+</style></head><body>
+<div id="deck"><div class="frame"><section class="dark center"><div class="fit"><p class="eyebrow">2026.11.30</p><h1>ヨウさん 面談</h1><p class="lead">不審な締めの確認と今後のルール共有</p><p class="sub">11/30 02:22〜03:03／上村さん・神崎さん・ヨウさん（渋谷）</p></div></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">決まったこと</p><h2>今日決まった5つ</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">不審な締めのパターンを明日全店舗に共有</p><p class="s">上村さんも毎日、締めをチェックする</p></div><p class="tag ok">決定</p></div><div class="row"><p class="no">02</p><div class="body"><p class="t">根拠のない付与・割引は不正扱い</p><p class="s">横領と同じ扱い。不正だった場合は本人が負担</p></div><p class="tag ok">決定</p></div><div class="row"><p class="no">03</p><div class="body"><p class="t">お金に関することは全て報連相してから</p><p class="s">伝票のない名義での会計は認めない</p></div><p class="tag ok">決定</p></div><div class="row"><p class="no">04</p><div class="body"><p class="t">明日からチケット使用時は写真を撮る</p><p class="s">締め時に撮影。チケット割は式どおり全部締めて送る</p></div><p class="tag ok">決定</p></div><div class="row"><p class="no">05</p><div class="body"><p class="t">覚書：説明できない危険行為は1件ごとに罰則</p><p class="s">報酬の高い人は全員対象（みずきも）。内容を見せて署名</p></div><p class="tag ok">決定</p></div></div></div><p class="foot">11/30 ヨウさん</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">1｜面談の目的</p><h2>全員に確認、不正と決めたわけではない</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">不審点は全員に聞く</p><p class="s">普通の処理の場合もあり、不正と決めたわけではない</p></div></div><div class="row"><p class="no">02</p><div class="body"><p class="t">全員に「疑っていない」と伝える</p><p class="s">ヨウさんだけでなく全員が対象</p></div></div><div class="row"><p class="no">03</p><div class="body"><p class="t">ヨウさん：不正の認識はない</p><p class="s">ただし、ポイントの立て替えはしていた</p></div></div></div></div><p class="foot">11/30 ヨウさん</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">2｜不審なパターン（割引）</p><h2>原資を超える割引は不審</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">チップ割引がアウト額より多い</p><p class="s">例：イン30,000・アウト10,000でチップ割20,000</p></div></div><div class="row"><p class="no">02</p><div class="body"><p class="t">プライズ割がプライズ額より多い</p><p class="s">当日のトナメのプライズ額が基準</p></div></div><div class="row"><p class="no">03</p><div class="body"><p class="t">番号のない伝票を全額割引</p><p class="s">誰の分でいくらか説明できないと不正が疑われる</p></div></div><div class="row"><p class="no">04</p><div class="body"><p class="t">伝票は全額払い、締めは割引で現金なし</p><p class="s">実際にあった例</p></div></div></div><p class="sub">渋谷のエアペイ管理画面では、どの割引も「カスタム割引」になる</p><p class="tag">要確認：伝票付きの現金不足割引を不審とするかは未決</p></div><p class="foot">11/30 ヨウさん</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">2｜不審なパターン（付与）</p><h2>根拠を突き合わせられない付与は不審</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">付与額が当日の原資より多い</p><p class="s">原資＝アウト額・プライズの付与。原因は未付与ぐらい</p></div></div><div class="row"><p class="no">02</p><div class="body"><p class="t">CSVにあり締めシート等にない</p><p class="s">日報右側（casaポイント履歴）とアウトレーキで照合</p></div></div><div class="row"><p class="no">03</p><div class="body"><p class="t">締め後の付与で突き合わせ元がない</p><p class="s">交換ならcasaポイントの引き算が必要</p></div></div><div class="row"><p class="no">04</p><div class="body"><p class="t">伝票の名前と受取人が違う</p><p class="s">立て替えなら起きうるが、対になる記録が必要</p></div></div></div><p class="sub">ほかに伝票の会計なし削除、日報とカウント表の不一致、イン・アウト0の付与も確認対象</p><p class="tag">要確認：鈴木さんの件の数字。名義違い・イン・アウト0の付与を不審とするかは未決</p></div><p class="foot">11/30 ヨウさん</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">3｜ヨウさんへの確認</p><h2>説明が必要な付与と入金漏れがある</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">口座のポイントは22件</p><p class="s">ポイントレースの付与や未付与リスト分の可能性も</p></div></div><div class="row"><p class="no">02</p><div class="body"><p class="t">客038（レイさん）分28,000</p><p class="s">ヨウさんの口座に付与。誰か・どういう関係かを確認</p></div></div><div class="row"><p class="no">03</p><div class="body"><p class="t">PayPay受取が会計になっていない</p><p class="s">会社に入るべきお金が入っていない件が何件か</p></div></div><div class="row"><p class="no">04</p><div class="body"><p class="t">現金は3〜5日後にレジに入れた記憶</p><p class="s">ヨウさんが記録を探す。画面の分は説明できそう</p></div></div></div><p class="tag">要確認：その他の数字、PayPayの件、「1,000円でアウト7,000」の扱い、「三冬リスト」</p></div><p class="foot">11/30 ヨウさん</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">4｜説明と判断</p><h2>正直に申告すれば許す、説明できなければ不正</h2><div class="flow"><div class="step"><p class="lbl">申告</p><p class="txt">事前・正直に申告すれば考慮する</p></div><x-shape class="arr"></x-shape><div class="step"><p class="lbl">説明</p><p class="txt">ていねいな説明は通る。中途半端は通らない</p></div><x-shape class="arr"></x-shape><div class="step dk"><p class="lbl">判断</p><p class="txt">神崎さんが全部チェック。安易な回答は免除しない</p></div></div><p class="sub">善意でも忘れれば不正と思われる。今のシステムなら不正は必ず見つかる</p></div><p class="foot">11/30 ヨウさん</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">5｜渋谷の営業</p><h2>渋谷は明日から報連相を徹底</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">営業は今日だけ認める</p><p class="s">会議中、店内に3人いて状況が分からなかった</p></div></div><div class="row"><p class="no">02</p><div class="body"><p class="t">報連相がないと勝手な営業に見える</p><p class="s">渋谷は警察が厳しいので徹底</p></div></div><div class="row"><p class="no">03</p><div class="body"><p class="t">スタッフ同士の合算は稼働日は不可</p><p class="s">稼働していない日に客として来たときは可</p></div></div></div><p class="tag">要確認：営業を今日だけ認めた点・報連相の開始日</p></div><p class="foot">11/30 ヨウさん</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">6｜確認リストの送り方</p><h2>確認リストは全員に全部送る</h2><div class="cols3"><div class="card"><p class="lbl">送る対象</p><p class="txt">本人に付与・本人が使用・本人の締めで締め前1時間以内の会計</p></div><div class="card"><p class="lbl">全員に全部</p><p class="txt">締め担当に回されている場合もあるため。各自と話す時間も取る</p></div><div class="card"><p class="lbl">未付与リスト</p><p class="txt">問題なく反映できれば入れる。ごちゃつくならスピード優先</p></div></div><p class="sub">今日はゆうと君とも話した</p><p class="tag">要確認：「ミフィオリスト」の名称</p></div><p class="foot">11/30 ヨウさん</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">ToDo</p><h2>誰が、いつまでに</h2><table><tr class="hd"><th style="width:62%">やること</th><th style="width:22%">担当</th><th style="width:16%">期限</th></tr><tr><td>不審点リストのメモ欄に説明を書く</td><td>ヨウさん</td><td class="today">23日ごろ（要確認）</td></tr><tr class="z"><td>現金を後日レジに入れた記録を探す</td><td>ヨウさん</td><td class="later">未定</td></tr><tr><td>処理済みの不審な割引・付与を先に申告</td><td>ヨウさん</td><td class="later">未定</td></tr><tr class="z"><td>店内の営業状況を報連相で共有</td><td>ヨウさん</td><td class="today">明日から（要確認）</td></tr><tr><td>回答を全部チェック</td><td>神崎さん</td><td class="later">未定</td></tr><tr class="z"><td>覚書の内容を送り、見せる</td><td>上村さん</td><td class="today">明日</td></tr><tr><td>不審な締めパターンを全店舗に共有</td><td>未定</td><td class="today">明日</td></tr></table><p class="tag open">期限が未定の3件は、次回までに期限を決める</p></div><p class="foot">11/30 ヨウさん</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">用語のQ&A</p><h2>会議に出た言葉</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">アウト額とは？</p><p class="s">その日にお客さんが卓から引いた金額。</p></div></div><div class="row"><p class="no">02</p><div class="body"><p class="t">カスタム割引とは？</p><p class="s">管理画面で金額を自由に入れる割引。</p></div></div><div class="row"><p class="no">03</p><div class="body"><p class="t">アウトレーキとは？</p><p class="s">リングレーキアウトっていう名前のスプシ。</p></div></div><div class="row"><p class="no">04</p><div class="body"><p class="t">未付与リストとは？</p><p class="s">当日付与できなかったプライズの付与のことを未付与と言っている。</p></div></div><div class="row"><p class="no">05</p><div class="body"><p class="t">チケット割とは？</p><p class="s">紙のチケットの割引。</p></div></div><div class="row"><p class="no">06</p><div class="body"><p class="t">ポイントレースとは？</p><p class="s">答えはまだありません</p></div></div></div></div><p class="foot">11/30 ヨウさん</p><p class="pg"></p></section></div><div class="frame"><section class="gold"><div class="fit"><p class="eyebrow">まだ決まっていないこと</p><h2>次までに決めること</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">付与超過の原因は未付与だけか</p></div><p class="tag open">未決</p></div><div class="row"><p class="no">02</p><div class="body"><p class="t">名義違い・イン・アウト0は不審か</p><p class="s">立て替えは起きうるが対の記録が必要</p></div><p class="tag open">未決</p></div><div class="row"><p class="no">03</p><div class="body"><p class="t">伝票付きの現金不足割引は不審か</p></div><p class="tag open">未決</p></div><div class="row"><p class="no">04</p><div class="body"><p class="t">お客さん同士の合算を認めるか</p></div><p class="tag open">未決</p></div><div class="row"><p class="no">05</p><div class="body"><p class="t">不正をした人の処分</p><p class="s">別に考える</p></div><p class="tag open">未決</p></div></div></div><p class="foot">11/30 ヨウさん</p><p class="pg"></p></section></div></div>
+<div id="bar"></div>
+<div id="hud"><span id="no"></span><button id="bp" aria-label="前へ">←</button><button id="bn" aria-label="次へ">→</button><button id="bg">一覧</button><button id="bf">全画面</button></div>
+<script>
+const fr=[...document.querySelectorAll('.frame')];let i=0;
+try{const h=parseInt(location.hash.slice(1));if(h>0&&h<=fr.length)i=h-1;}catch(e){}
+function layout(){
+ const grid=document.body.classList.contains('grid');
+ fr.forEach(f=>{
+  if(grid){f.style.left=f.style.top=f.style.width=f.style.height='';const k=f.clientWidth/1920;f.firstElementChild.style.transform='scale('+k+')';return;}
+  const W=innerWidth,H=innerHeight,k=Math.min(W/1920,H/1080);
+  f.style.width=1920*k+'px';f.style.height=1080*k+'px';f.style.left=(W-1920*k)/2+'px';f.style.top=(H-1080*k)/2+'px';
+  f.firstElementChild.style.transform='scale('+k+')';});
+}
+function show(n){i=Math.max(0,Math.min(fr.length-1,n));fr.forEach((f,j)=>f.classList.toggle('on',j===i));
+ document.getElementById('no').textContent=(i+1)+' / '+fr.length;document.getElementById('bar').style.width=((i+1)/fr.length*100)+'%';
+ history.replaceState(null,'','#'+(i+1));}
+function grid(on){document.body.classList.toggle('grid',on);document.getElementById('bg').textContent=on?'発表':'一覧';layout();if(!on)show(i);}
+document.getElementById('bn').onclick=e=>{e.stopPropagation();show(i+1)};
+document.getElementById('bp').onclick=e=>{e.stopPropagation();show(i-1)};
+document.getElementById('bg').onclick=e=>{e.stopPropagation();grid(!document.body.classList.contains('grid'))};
+document.getElementById('bf').onclick=e=>{e.stopPropagation();document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();};
+fr.forEach((f,j)=>f.addEventListener('click',()=>{if(document.body.classList.contains('grid')){i=j;grid(false);}else show(i+1);}));
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(fr.length-1);
+ else if(e.key==='f'||e.key==='F')document.getElementById('bf').click();
+ else if(e.key==='g'||e.key==='G'||e.key==='Escape')grid(e.key==='Escape'?false:!document.body.classList.contains('grid'));});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)show(i+(d<0?1:-1));tx=null;});
+addEventListener('resize',layout);layout();show(i);
+const hud=document.getElementById('hud');hud.classList.add('show');setTimeout(()=>hud.classList.remove('show'),2500);
+
+function fitAll(){document.querySelectorAll('.fit').forEach(el=>{el.style.transform='';el.style.width='';const max=el.parentElement.classList.contains('center')?824:792;const h=el.scrollHeight;if(h>max){const k=Math.max(.55,max/h);el.style.transform='scale('+k+')';el.style.width=(100/k)+'%';}});}
+fitAll();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);addEventListener('load',fitAll);
+</script></body></html>
