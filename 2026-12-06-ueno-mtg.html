@@ -1,0 +1,162 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12/6 上野現場MTG</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0F1613;overflow:hidden;font-family:'Noto Sans JP','Hiragino Sans',sans-serif;}
+body{counter-reset:page;}
+p,h1,h2,h3{margin:0;} table{border-collapse:collapse;}
+x-shape{display:block;clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%);}
+x-icon{display:block;border-radius:50%;background:currentColor;}
+#deck{position:fixed;inset:0;}
+.frame{position:absolute;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .35s ease;}
+.frame.on{opacity:1;pointer-events:auto;}
+.frame section{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;}
+body.grid{overflow:auto;}
+body.grid #deck{position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;padding:16px;}
+body.grid .frame{position:relative;opacity:1;pointer-events:auto;aspect-ratio:16/9;border-radius:10px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4);}
+.on section .card,.on section .row,.on section .step,.on section .bar{animation:rise 450ms ease-out both;}
+#hud{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;align-items:center;color:#A9B5AE;font-size:14px;opacity:.0;transition:opacity .3s;}
+body:hover #hud,#hud.show{opacity:1;}
+#hud button{background:#1F3329;color:#F3EEE2;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer;}
+#bar{position:fixed;left:0;bottom:0;height:3px;background:#C8922E;transition:width .3s;}
+body.grid #bar{display:none;}
+section { counter-increment: page; box-sizing: border-box; padding: 128px 128px 160px; background: #F6F3EC; color: #1C2B27; font-family: 'Noto Sans JP', 'Hiragino Sans', Arial, sans-serif; display: flex; flex-direction: column; gap: 32px; }
+section.dark { background: #16261F; color: #F3EEE2; }
+section.gold { background: #E2B04A; color: #1C2B27; }
+section.center { justify-content: center; }
+
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 3px; color: #8C5E12; }
+.dark .eyebrow { color: #E2B04A; }
+.gold .eyebrow { color: #4A3208; }
+h1 { font-size: 120px; font-weight: 900; line-height: 1.15; }
+h2 { font-size: 64px; font-weight: 900; line-height: 1.25; }
+h3 { font-size: 32px; font-weight: 700; line-height: 1.4; }
+.lead { font-size: 44px; font-weight: 700; line-height: 1.4; }
+.dark .lead { color: #E2B04A; }
+.sub { font-size: 32px; line-height: 1.5; color: #4A5550; }
+.dark .sub { color: #BFCBC4; }
+.sub b { color: #1C2B27; }
+
+.foot { position: absolute; left: 128px; top: 952px; width: 1300px; font-size: 24px; color: #5E6863; }
+.pg { position: absolute; left: 1592px; top: 952px; width: 200px; font-size: 24px; color: #5E6863; text-align: right; font-family: 'Space Grotesk', Arial, sans-serif; }
+.pg::before { content: counter(page); }
+.dark .foot { color: #A9B5AE; }
+.dark .pg { color: #A9B5AE; }
+.gold .foot { color: #4A3208; }
+.gold .pg { color: #4A3208; }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.card { background: #FFFDF8; border: 2px solid #E3DBCA; border-radius: 24px; padding: 36px 40px; display: flex; flex-direction: column; gap: 14px; }
+.card.hi { border: 4px solid #C8922E; }
+.card.dk { background: #16261F; border: 2px solid #16261F; color: #F3EEE2; }
+.card .lbl { font-size: 24px; font-weight: 700; letter-spacing: 2px; color: #8C5E12; }
+.card.dk .lbl { color: #E2B04A; }
+.card .txt { font-size: 32px; line-height: 1.5; }
+.card .note { font-size: 24px; line-height: 1.5; color: #5E6863; }
+.card.dk .note { color: #BFCBC4; }
+
+.numrow { display: flex; align-items: flex-end; gap: 12px; }
+.num { font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 120px; font-weight: 700; line-height: 1; }
+.unit { font-size: 44px; font-weight: 700; line-height: 1.3; }
+.mid { font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.1; }
+.arr { width: 56px; height: 28px; background: #C8922E; flex: none; }
+.numrow .arr { margin-bottom: 24px; }
+
+.rows { display: flex; flex-direction: column; }
+.row { display: flex; gap: 36px; align-items: flex-start; padding: 22px 0; border-top: 2px solid #DDD4C2; }
+.row .no { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; color: #8C5E12; width: 80px; line-height: 1.3; }
+.row .body { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.row .t { font-size: 44px; font-weight: 700; line-height: 1.3; }
+.row .s { font-size: 32px; line-height: 1.5; color: #4A5550; }
+.gold .row { border-top: 2px solid #B9862C; }
+.gold .row .no { color: #4A3208; }
+.gold .row .s { color: #3A2A0A; }
+
+.kvs { display: flex; flex-direction: column; gap: 10px; }
+.kv { display: flex; gap: 24px; align-items: flex-start; }
+.kv .k { width: 130px; flex: none; font-size: 24px; font-weight: 700; color: #8C5E12; line-height: 2; }
+.kv .v { flex: 1; font-size: 32px; line-height: 1.5; }
+
+.tag { align-self: flex-start; font-size: 24px; font-weight: 700; background: #F1DDB0; color: #5C3B06; padding: 6px 20px; border-radius: 40px; }
+.tag.warn { background: #F5D3C6; color: #7A2A10; }
+
+.flow { display: flex; align-items: center; gap: 20px; }
+.step { flex: 1; background: #FFFDF8; border: 2px solid #E3DBCA; border-radius: 24px; padding: 32px 36px; display: flex; flex-direction: column; gap: 10px; }
+.step.dk { background: #16261F; border: 2px solid #16261F; color: #F3EEE2; }
+.step .lbl { font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 2px; color: #8C5E12; }
+.step.dk .lbl { color: #E2B04A; }
+.step .txt { font-size: 32px; line-height: 1.5; font-weight: 700; }
+
+.quote { font-size: 44px; font-weight: 700; line-height: 1.45; border-left: 8px solid #C8922E; padding-left: 36px; }
+
+.bars { display: flex; flex-direction: column; gap: 24px; }
+.bar { display: flex; align-items: center; gap: 32px; }
+.bar .name { width: 280px; flex: none; font-size: 32px; font-weight: 700; }
+.bar .track { flex: 1; height: 64px; background: #E6DFD0; border-radius: 12px; overflow: hidden; display: flex; }
+.bar .fill { height: 64px; background: #16261F; }
+.bar .fill.g { background: #C8922E; }
+.bar .val { width: 220px; flex: none; font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 44px; font-weight: 700; text-align: right; }
+
+table { width: 100%; font-size: 32px; color: #1C2B27; }
+th { color: #F3EEE2; padding: 16px 24px; }
+td { padding: 16px 24px; }
+tr.hd { background: #16261F; }
+tr.z { background: #EFE8D9; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0px); } }
+.card { animation: rise 450ms ease-out both; }
+.row { animation: rise 450ms ease-out both; }
+.step { animation: rise 450ms ease-out both; }
+.bar { animation: rise 450ms ease-out both; }
+
+.tag.ok { background: #D7E9DC; color: #1F5A3A; }
+.tag.open { background: #F7E7C2; color: #5C3B06; }
+.gold .tag.open { background: #F6EBCF; color: #4A3208; }
+.row .tag { margin-top: 10px; flex: none; }
+.cols.top { align-items: start; }
+.alert { display: flex; align-items: center; gap: 24px; background: #F5D3C6; color: #7A2A10; border-radius: 20px; padding: 24px 32px; }
+.alert .ic { width: 40px; height: 40px; color: #7A2A10; flex: none; }
+.alert .at { font-size: 32px; font-weight: 700; line-height: 1.4; }
+.today { color: #1F6B45; }
+.later { color: #9A5B00; }
+.card.mute { background: #EFEBE2; border: 2px solid #E3DBCA; }
+
+.fit{display:flex;flex-direction:column;gap:32px;transform-origin:0 0;flex:none;}
+section.center .fit{gap:28px;}
+</style></head><body>
+<div id="deck"><div class="frame"><section class="dark center"><div class="fit"><p class="eyebrow">2026.12.06</p><h1>上野現場MTG</h1><p class="lead">評価と目標を数字で動かし、新規を取りにいく</p><p class="sub">12/6 1:20〜2:03｜神崎さん、りょう、こたろう他 計7名</p></div></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">決まったこと</p><h2>今日決まった5つ</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">スタッフ評価を今週から開始</p><p class="s">新規対応とキャラを点数化。さくら・ももは今回現状維持</p></div><p class="tag ok">決定</p></div><div class="row"><p class="no">02</p><div class="body"><p class="t">レーキ目標は24時までに1万点</p><p class="s">ボーナス抜き。深夜組は2万点（要確認）で1日計3万点</p></div><p class="tag ok">決定</p></div><div class="row"><p class="no">03</p><div class="body"><p class="t">新規対応は真面目キャラが基本</p><p class="s">丁寧な接客。常連さんだけでなく新規も巻き込む</p></div><p class="tag ok">決定</p></div><div class="row"><p class="no">04</p><div class="body"><p class="t">ビンゴを始める</p><p class="s">色違い3種のカードから選ぶ形。抽選はスロット演出で</p></div><p class="tag ok">決定</p></div><div class="row"><p class="no">05</p><div class="body"><p class="t">定例は来週から日曜の夜に戻す</p><p class="s">リマインドは設定済み</p></div><p class="tag ok">決定</p></div></div></div><p class="foot">12/6 上野現場MTG</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">1｜業界の動き</p><h2>バブル閉店で新規が増える見込み</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">バブル系列が休業、ほぼ閉店</p><p class="s">業界には不安材料だが、競合は減る</p></div></div><div class="row"><p class="no">02</p><div class="body"><p class="t">元バブルのお客さんが流入</p><p class="s">影響は渋谷が最大、上野にも波及（神崎さん）</p></div></div><div class="row"><p class="no">03</p><div class="body"><p class="t">渋谷と上野を行き来する客が増加</p></div></div><div class="row"><p class="no">04</p><div class="body"><p class="t">閉店店舗の通貨保有者に配布施策</p><p class="s">来週ごろから100人に10,000pt。しっかりグリップ</p></div></div></div><p class="tag">要確認：10,000pt配布施策の内容</p></div><p class="foot">12/6 上野現場MTG</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">2｜新規対応とキャラ</p><h2>新規対応は真面目キャラの丁寧な接客で</h2><div class="cols3"><div class="card"><p class="lbl">真面目キャラ</p><p class="txt">きれいな接客と言葉遣い。新規対応の基本にする</p></div><div class="card"><p class="lbl">ふざけキャラ</p><p class="txt">今はうまくできる人がいない</p></div><div class="card"><p class="lbl">常連さん</p><p class="txt">話すのは大事。ただし常連さんだけと話さない</p></div></div><p class="sub">新規対応は、お客さんとの距離を詰める大きな鍵</p></div><p class="foot">12/6 上野現場MTG</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">3｜レーキ目標</p><h2>1日のレーキ目標は合計30,000点</h2><table><tr class="hd"><th style="width:25%">時間帯</th><th style="width:25%">目標</th><th style="width:25%">対象</th><th style="width:25%">備考</th></tr><tr><td>24時まで</td><td>10,000点</td><td>そうすけ・もも</td><td>ボーナス抜き</td></tr><tr class="z"><td>24時以降</td><td>20,000点</td><td>深夜組</td><td>要確認</td></tr><tr><td>1日合計</td><td>30,000点</td><td>—</td><td>—</td></tr></table><p class="sub">期間は1週間。来週、達成度で評価。毎日の目標達成まではボトル不可</p><p class="tag">要確認：深夜組の目標と対象、「五木行くん」が誰か、週7,000点の話、「ウィボタのボトル」</p></div><p class="foot">12/6 上野現場MTG</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">3｜レーキ目標</p><h2>手段は自由、目標への動き方も評価</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">昼は1時間3,000点で届く</p><p class="s">17時オープン、24時まで6時間半。半分の時間でも可</p></div></div><div class="row"><p class="no">02</p><div class="body"><p class="t">達成の手段は自由</p><p class="s">神崎さんが打つ・ディーラー、こたろうを早く呼ぶ等</p></div></div><div class="row"><p class="no">03</p><div class="body"><p class="t">数字だけでなく過程も見る</p><p class="s">未達でも、考えた過程を話してほしい</p></div></div><div class="row"><p class="no">04</p><div class="body"><p class="t">課題は昼間の時間帯</p><p class="s">神崎さんが現場にいる時は使ってよい</p></div></div></div><p class="tag">要確認：1週間達成で年始ハワイ旅行の話</p></div><p class="foot">12/6 上野現場MTG</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">4｜掃除</p><h2>掃除は好調、掃除機がけをさらに徹底</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">床の掃除機がけを徹底</p><p class="s">入り口はオープン担当が徹底する</p></div></div><div class="row"><p class="no">02</p><div class="body"><p class="t">卓の上に何も置かないを継続</p><p class="s">ようくん・こたろうを中心によくできている</p></div></div><div class="row"><p class="no">03</p><div class="body"><p class="t">締めの掃除はオープン担当が補う</p><p class="s">こたろうは延長営業が続き、締めが雑になりがち</p></div></div><div class="row"><p class="no">04</p><div class="body"><p class="t">キャッシャーは入り口の顔</p><p class="s">大事にする</p></div></div></div></div><p class="foot">12/6 上野現場MTG</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">5｜今後の展開</p><h2>強みはcasaだけのホームゲームらしさ</h2><div class="cols3"><div class="card"><p class="lbl">強み</p><p class="txt">若さ、ふざけつつしっかりした接客、ディーラーが早い</p></div><div class="card"><p class="lbl">他店との差</p><p class="txt">ジール等は落ち着きすぎ。ホームゲームらしさはcasaだけ</p></div><div class="card"><p class="lbl">昨日の新規</p><div class="numrow"><p class="num">8</p><p class="unit">人ほど</p></div><p class="txt">リングは3卓まで立った</p></div></div><p class="sub">年末と冬のボーナスで客が増える。大学生も増え、女性スタッフはグリップできるはず</p><p class="tag">要確認：「内水」「リング3択」の聞き取り、「800負け」の単位</p></div><p class="foot">12/6 上野現場MTG</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">6｜競馬・BOAT</p><h2>参加率6割、投票時間と表示を見直す</h2><div class="cols top"><div class="card"><p class="lbl">スタッフから出た課題</p><div class="kvs"><div class="kv"><p class="k">ログイン</p><p class="v">ログインしにくく時間内に投票できない</p></div><div class="kv"><p class="k">投票時間</p><p class="v">短く、プレイ中の客が投票できない</p></div><div class="kv"><p class="k">LINE</p><p class="v">連携できず投票できない人がいる</p></div><div class="kv"><p class="k">表示</p><p class="v">無料で遊べるとパッと分からない</p></div></div></div><div class="card dk"><p class="lbl">神崎さんの対応</p><div class="kvs"><div class="kv"><p class="k">ログイン</p><p class="v">LINEログインは継続（BOATポイント管理）</p></div><div class="kv"><p class="k">投票時間</p><p class="v">5分ほど延ばす</p></div><div class="kv"><p class="k">LINE</p><p class="v">連携できない客にはスタッフのスマホを貸す</p></div><div class="kv"><p class="k">表示</p><p class="v">無料表示を大きくし、アナウンスでも案内</p></div></div></div></div><p class="sub">レース時間は45秒（1分から15秒短縮済み）</p><p class="tag">要確認：投票時間の延長幅、「アリさんの連携」の聞き取り</p></div><p class="foot">12/6 上野現場MTG</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">7｜ビンゴ</p><h2>ビンゴは色違い3種のカードから選ぶ形に</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">ギャンブルしない人も参加しやすい</p><p class="s">自分の番号が当たるのを待つだけ</p></div></div><div class="row"><p class="no">02</p><div class="body"><p class="t">経費・手間をかけずに楽しめる</p><p class="s">「リーチ」で楽しみを出せる</p></div></div><div class="row"><p class="no">03</p><div class="body"><p class="t">長時間打つ上野向き</p><p class="s">3時間以上打つ人が多い。渋谷には合わないかも</p></div></div><div class="row"><p class="no">04</p><div class="body"><p class="t">抽選はスロット演出で</p><p class="s">神崎さんが今日作り、明日公開</p></div></div></div><p class="sub">目立ちたくない人もいるので、リーチの表示方法に配慮</p></div><p class="foot">12/6 上野現場MTG</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">ToDo</p><h2>誰が、いつまでに</h2><table><tr class="hd"><th style="width:62%">やること</th><th style="width:22%">担当</th><th style="width:16%">期限</th></tr><tr><td>ビンゴを今日作り、明日公開する</td><td>神崎さん</td><td class="today">明日</td></tr><tr class="z"><td>ビンゴを触り、良い点・悪い点を伝える</td><td>全員</td><td class="later">未定</td></tr><tr><td>競馬の投票時間を5分ほど延ばす</td><td>神崎さん</td><td class="later">未定</td></tr><tr class="z"><td>競馬の無料表示拡大・アナウンス</td><td>神崎さん</td><td class="later">未定</td></tr><tr><td>スタッフ評価の点数化の項目を決める</td><td>りょう・神崎さん</td><td class="later">未定</td></tr></table><p class="tag open">期限が未定の4件は、次回までに期限を決める</p></div><p class="foot">12/6 上野現場MTG</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">用語のQ&A</p><h2>会議に出た言葉</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">バブル系列とは？</p><p class="s">ポーカーの競合店</p></div></div><div class="row"><p class="no">02</p><div class="body"><p class="t">ジールとは？</p><p class="s">他店（ZEAL）</p></div></div><div class="row"><p class="no">03</p><div class="body"><p class="t">リーチとは？</p><p class="s">ビンゴで、あと1つで揃う状態</p></div></div><div class="row"><p class="no">04</p><div class="body"><p class="t">シークレットモードとは？</p><p class="s">履歴を残さないブラウザの閲覧モード</p></div></div></div></div><p class="foot">12/6 上野現場MTG</p><p class="pg"></p></section></div><div class="frame"><section class="gold"><div class="fit"><p class="eyebrow">まだ決まっていないこと</p><h2>次までに決めること</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">点数化の項目</p><p class="s">数値以外の項目は未着手。神崎さんと相談</p></div><p class="tag open">未決</p></div><div class="row"><p class="no">02</p><div class="body"><p class="t">10,000pt配布施策の内容</p><p class="s">閉店店舗の通貨を持つ人向け（要確認）</p></div><p class="tag open">未決</p></div><div class="row"><p class="no">03</p><div class="body"><p class="t">ハワイ旅行のご褒美の詳細</p><p class="s">要確認</p></div><p class="tag open">未決</p></div><div class="row"><p class="no">04</p><div class="body"><p class="t">競馬のルール追加</p><p class="s">連続ボーナス、リングチップで賭ける、非ギャンブル層の参加</p></div><p class="tag open">未決</p></div><div class="row"><p class="no">05</p><div class="body"><p class="t">ビンゴの仕様と協定の扱い</p><p class="s">対象店舗、抽選間隔、リーチ表示、数字の決め方など</p></div><p class="tag open">未決</p></div></div></div><p class="foot">12/6 上野現場MTG</p><p class="pg"></p></section></div></div>
+<div id="bar"></div>
+<div id="hud"><span id="no"></span><button id="bp" aria-label="前へ">←</button><button id="bn" aria-label="次へ">→</button><button id="bg">一覧</button><button id="bf">全画面</button></div>
+<script>
+const fr=[...document.querySelectorAll('.frame')];let i=0;
+try{const h=parseInt(location.hash.slice(1));if(h>0&&h<=fr.length)i=h-1;}catch(e){}
+function layout(){
+ const grid=document.body.classList.contains('grid');
+ fr.forEach(f=>{
+  if(grid){f.style.left=f.style.top=f.style.width=f.style.height='';const k=f.clientWidth/1920;f.firstElementChild.style.transform='scale('+k+')';return;}
+  const W=innerWidth,H=innerHeight,k=Math.min(W/1920,H/1080);
+  f.style.width=1920*k+'px';f.style.height=1080*k+'px';f.style.left=(W-1920*k)/2+'px';f.style.top=(H-1080*k)/2+'px';
+  f.firstElementChild.style.transform='scale('+k+')';});
+}
+function show(n){i=Math.max(0,Math.min(fr.length-1,n));fr.forEach((f,j)=>f.classList.toggle('on',j===i));
+ document.getElementById('no').textContent=(i+1)+' / '+fr.length;document.getElementById('bar').style.width=((i+1)/fr.length*100)+'%';
+ history.replaceState(null,'','#'+(i+1));}
+function grid(on){document.body.classList.toggle('grid',on);document.getElementById('bg').textContent=on?'発表':'一覧';layout();if(!on)show(i);}
+document.getElementById('bn').onclick=e=>{e.stopPropagation();show(i+1)};
+document.getElementById('bp').onclick=e=>{e.stopPropagation();show(i-1)};
+document.getElementById('bg').onclick=e=>{e.stopPropagation();grid(!document.body.classList.contains('grid'))};
+document.getElementById('bf').onclick=e=>{e.stopPropagation();document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();};
+fr.forEach((f,j)=>f.addEventListener('click',()=>{if(document.body.classList.contains('grid')){i=j;grid(false);}else show(i+1);}));
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(fr.length-1);
+ else if(e.key==='f'||e.key==='F')document.getElementById('bf').click();
+ else if(e.key==='g'||e.key==='G'||e.key==='Escape')grid(e.key==='Escape'?false:!document.body.classList.contains('grid'));});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)show(i+(d<0?1:-1));tx=null;});
+addEventListener('resize',layout);layout();show(i);
+const hud=document.getElementById('hud');hud.classList.add('show');setTimeout(()=>hud.classList.remove('show'),2500);
+
+function fitAll(){document.querySelectorAll('.fit').forEach(el=>{el.style.transform='';el.style.width='';const max=el.parentElement.classList.contains('center')?824:792;const h=el.scrollHeight;if(h>max){const k=Math.max(.55,max/h);el.style.transform='scale('+k+')';el.style.width=(100/k)+'%';}});}
+fitAll();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);addEventListener('load',fitAll);
+</script></body></html>
