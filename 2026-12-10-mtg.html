@@ -1,0 +1,162 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12/10 JOPTcasaMTG</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0F1613;overflow:hidden;font-family:'Noto Sans JP','Hiragino Sans',sans-serif;}
+body{counter-reset:page;}
+p,h1,h2,h3{margin:0;} table{border-collapse:collapse;}
+x-shape{display:block;clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%);}
+x-icon{display:block;border-radius:50%;background:currentColor;}
+#deck{position:fixed;inset:0;}
+.frame{position:absolute;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .35s ease;}
+.frame.on{opacity:1;pointer-events:auto;}
+.frame section{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;}
+body.grid{overflow:auto;}
+body.grid #deck{position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;padding:16px;}
+body.grid .frame{position:relative;opacity:1;pointer-events:auto;aspect-ratio:16/9;border-radius:10px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4);}
+.on section .card,.on section .row,.on section .step,.on section .bar{animation:rise 450ms ease-out both;}
+#hud{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;align-items:center;color:#A9B5AE;font-size:14px;opacity:.0;transition:opacity .3s;}
+body:hover #hud,#hud.show{opacity:1;}
+#hud button{background:#1F3329;color:#F3EEE2;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer;}
+#bar{position:fixed;left:0;bottom:0;height:3px;background:#C8922E;transition:width .3s;}
+body.grid #bar{display:none;}
+section { counter-increment: page; box-sizing: border-box; padding: 128px 128px 160px; background: #F6F3EC; color: #1C2B27; font-family: 'Noto Sans JP', 'Hiragino Sans', Arial, sans-serif; display: flex; flex-direction: column; gap: 32px; }
+section.dark { background: #16261F; color: #F3EEE2; }
+section.gold { background: #E2B04A; color: #1C2B27; }
+section.center { justify-content: center; }
+
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 3px; color: #8C5E12; }
+.dark .eyebrow { color: #E2B04A; }
+.gold .eyebrow { color: #4A3208; }
+h1 { font-size: 120px; font-weight: 900; line-height: 1.15; }
+h2 { font-size: 64px; font-weight: 900; line-height: 1.25; }
+h3 { font-size: 32px; font-weight: 700; line-height: 1.4; }
+.lead { font-size: 44px; font-weight: 700; line-height: 1.4; }
+.dark .lead { color: #E2B04A; }
+.sub { font-size: 32px; line-height: 1.5; color: #4A5550; }
+.dark .sub { color: #BFCBC4; }
+.sub b { color: #1C2B27; }
+
+.foot { position: absolute; left: 128px; top: 952px; width: 1300px; font-size: 24px; color: #5E6863; }
+.pg { position: absolute; left: 1592px; top: 952px; width: 200px; font-size: 24px; color: #5E6863; text-align: right; font-family: 'Space Grotesk', Arial, sans-serif; }
+.pg::before { content: counter(page); }
+.dark .foot { color: #A9B5AE; }
+.dark .pg { color: #A9B5AE; }
+.gold .foot { color: #4A3208; }
+.gold .pg { color: #4A3208; }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.card { background: #FFFDF8; border: 2px solid #E3DBCA; border-radius: 24px; padding: 36px 40px; display: flex; flex-direction: column; gap: 14px; }
+.card.hi { border: 4px solid #C8922E; }
+.card.dk { background: #16261F; border: 2px solid #16261F; color: #F3EEE2; }
+.card .lbl { font-size: 24px; font-weight: 700; letter-spacing: 2px; color: #8C5E12; }
+.card.dk .lbl { color: #E2B04A; }
+.card .txt { font-size: 32px; line-height: 1.5; }
+.card .note { font-size: 24px; line-height: 1.5; color: #5E6863; }
+.card.dk .note { color: #BFCBC4; }
+
+.numrow { display: flex; align-items: flex-end; gap: 12px; }
+.num { font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 120px; font-weight: 700; line-height: 1; }
+.unit { font-size: 44px; font-weight: 700; line-height: 1.3; }
+.mid { font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.1; }
+.arr { width: 56px; height: 28px; background: #C8922E; flex: none; }
+.numrow .arr { margin-bottom: 24px; }
+
+.rows { display: flex; flex-direction: column; }
+.row { display: flex; gap: 36px; align-items: flex-start; padding: 22px 0; border-top: 2px solid #DDD4C2; }
+.row .no { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; color: #8C5E12; width: 80px; line-height: 1.3; }
+.row .body { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.row .t { font-size: 44px; font-weight: 700; line-height: 1.3; }
+.row .s { font-size: 32px; line-height: 1.5; color: #4A5550; }
+.gold .row { border-top: 2px solid #B9862C; }
+.gold .row .no { color: #4A3208; }
+.gold .row .s { color: #3A2A0A; }
+
+.kvs { display: flex; flex-direction: column; gap: 10px; }
+.kv { display: flex; gap: 24px; align-items: flex-start; }
+.kv .k { width: 130px; flex: none; font-size: 24px; font-weight: 700; color: #8C5E12; line-height: 2; }
+.kv .v { flex: 1; font-size: 32px; line-height: 1.5; }
+
+.tag { align-self: flex-start; font-size: 24px; font-weight: 700; background: #F1DDB0; color: #5C3B06; padding: 6px 20px; border-radius: 40px; }
+.tag.warn { background: #F5D3C6; color: #7A2A10; }
+
+.flow { display: flex; align-items: center; gap: 20px; }
+.step { flex: 1; background: #FFFDF8; border: 2px solid #E3DBCA; border-radius: 24px; padding: 32px 36px; display: flex; flex-direction: column; gap: 10px; }
+.step.dk { background: #16261F; border: 2px solid #16261F; color: #F3EEE2; }
+.step .lbl { font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 2px; color: #8C5E12; }
+.step.dk .lbl { color: #E2B04A; }
+.step .txt { font-size: 32px; line-height: 1.5; font-weight: 700; }
+
+.quote { font-size: 44px; font-weight: 700; line-height: 1.45; border-left: 8px solid #C8922E; padding-left: 36px; }
+
+.bars { display: flex; flex-direction: column; gap: 24px; }
+.bar { display: flex; align-items: center; gap: 32px; }
+.bar .name { width: 280px; flex: none; font-size: 32px; font-weight: 700; }
+.bar .track { flex: 1; height: 64px; background: #E6DFD0; border-radius: 12px; overflow: hidden; display: flex; }
+.bar .fill { height: 64px; background: #16261F; }
+.bar .fill.g { background: #C8922E; }
+.bar .val { width: 220px; flex: none; font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 44px; font-weight: 700; text-align: right; }
+
+table { width: 100%; font-size: 32px; color: #1C2B27; }
+th { color: #F3EEE2; padding: 16px 24px; }
+td { padding: 16px 24px; }
+tr.hd { background: #16261F; }
+tr.z { background: #EFE8D9; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0px); } }
+.card { animation: rise 450ms ease-out both; }
+.row { animation: rise 450ms ease-out both; }
+.step { animation: rise 450ms ease-out both; }
+.bar { animation: rise 450ms ease-out both; }
+
+.tag.ok { background: #D7E9DC; color: #1F5A3A; }
+.tag.open { background: #F7E7C2; color: #5C3B06; }
+.gold .tag.open { background: #F6EBCF; color: #4A3208; }
+.row .tag { margin-top: 10px; flex: none; }
+.cols.top { align-items: start; }
+.alert { display: flex; align-items: center; gap: 24px; background: #F5D3C6; color: #7A2A10; border-radius: 20px; padding: 24px 32px; }
+.alert .ic { width: 40px; height: 40px; color: #7A2A10; flex: none; }
+.alert .at { font-size: 32px; font-weight: 700; line-height: 1.4; }
+.today { color: #1F6B45; }
+.later { color: #9A5B00; }
+.card.mute { background: #EFEBE2; border: 2px solid #E3DBCA; }
+
+.fit{display:flex;flex-direction:column;gap:32px;transform-origin:0 0;flex:none;}
+section.center .fit{gap:28px;}
+</style></head><body>
+<div id="deck"><div class="frame"><section class="dark center"><div class="fit"><p class="eyebrow">2026.12.10</p><h1>JOPTcasaMTG</h1><p class="lead">JOPT札幌廃止を受け、チケット対応と協力策を協議</p><p class="sub">2026-12-10 16:48〜17:29／小田さん・神崎さん</p></div></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">決まったこと</p><h2>今日決まった5つ</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">JOPT札幌（今回分）は廃止</p><p class="s">JOPT側の方針は明日告知予定（小田さん）</p></div><p class="tag ok">決定</p></div><div class="row"><p class="no">02</p><div class="body"><p class="t">ラシャ張り替えは開店前、渋谷から</p><p class="s">JOPT側の職人が担当。各店舗に責任者を1人置く</p></div><p class="tag ok">決定</p></div><div class="row"><p class="no">03</p><div class="body"><p class="t">サテライトは5,000〜8,000円に</p><p class="s">年末の東京JOPT向け。8,000円以内</p></div><p class="tag ok">決定</p></div><div class="row"><p class="no">04</p><div class="body"><p class="t">東京JOPTのチケットを100枚購入</p><p class="s">casaとして協力。通過者への付与は小田さんがまとめて</p></div><p class="tag ok">決定</p></div><div class="row"><p class="no">05</p><div class="body"><p class="t">小田さん優勝分はJGフリーで受取</p><p class="s">札幌のcasaトナメでの優勝プライズ</p></div><p class="tag ok">決定</p></div></div></div><p class="foot">12/10 JOPTcasaMTG</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">1｜JOPT札幌廃止</p><h2>札幌廃止で地元店舗に大きな影響</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">1,000万円規模は当面開催不可</p><p class="s">プライズが大きくなければ開催の可能性あり（小田さん）</p></div></div><div class="row"><p class="no">02</p><div class="body"><p class="t">影響が大きいのは3店</p><p class="s">札幌ナインスリー・モンキーカジノ・風ノ</p></div></div><div class="row"><p class="no">03</p><div class="body"><p class="t">jokersは縮小の見方</p><p class="s">場所代が高く社員も多い。サテライト分はJOPTが預かる</p></div></div><div class="row"><p class="no">04</p><div class="body"><p class="t">2か月前に判明したのは幸い</p><p class="s">直前にチケットが大量に出回る事態は避けられた（神崎さん）</p></div></div></div><p class="sub">小田さんを責めず、これからも一緒に頑張る姿勢で進める（神崎さん）</p></div><p class="foot">12/10 JOPTcasaMTG</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">2｜JOPTの収支</p><h2>赤字の主因は人を移動させる固定費</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">運営費より移動の固定費が重い</p><p class="s">人を移動させる固定費が高い</p></div></div><div class="row"><p class="no">02</p><div class="body"><p class="t">東京の事務所費も大会ごとに按分</p><p class="s">これがなければ2月なども大会単体で利益</p></div></div><div class="row"><p class="no">03</p><div class="body"><p class="t">大きなマイナスは9月の大会</p><p class="s">小田さんの見方</p></div></div><div class="row"><p class="no">04</p><div class="body"><p class="t">jokersからの収入はなし</p><p class="s">業界を押さえてもらう位置づけだった</p></div></div></div></div><p class="foot">12/10 JOPTcasaMTG</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">3｜神崎さんの提案</p><h2>発行済みチケットの消化に3つの案</h2><div class="cols3"><div class="card"><p class="lbl">案A 店舗トナメ</p><p class="txt">管理アカウントを借り、DBIなし・チケットだけで出られるトナメを開く</p><p class="note">プライズを増やし、casaとナインスリーで回数を分ける</p></div><div class="card"><p class="lbl">案B 1月末イベント</p><p class="txt">ナインスリーとcasaのイベントで、チケット3枚で出られるメインを開く</p><p class="note">3枚は重いという意見あり</p></div><div class="card"><p class="lbl">最低限の案</p><p class="txt">未付与のチケット分を店内チップに変えることを認めてもらう</p></div></div><p class="sub">「今回なし、次回を待って」だけは避けたい。必要なリソースは全部出す（神崎さん）</p></div><p class="foot">12/10 JOPTcasaMTG</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">3｜神崎さんの提案</p><h2>札幌開催を続ける2つの案</h2><div class="cols"><div class="card"><p class="lbl">casa費用で開催</p><p class="txt">条件は要検討。開催を重視し、ある程度の条件は受け入れる</p><p class="note">最低ラインは施設利用料（エントリー数×3,000円）のみ</p></div><div class="card"><p class="lbl">小規模開催</p><p class="txt">貸し会議室に10卓ほど。ディーラーは店舗から派遣、1日2本</p><p class="note">JOPTの名前を使えるかが課題。casaが半分負担の案も</p></div></div><p class="sub">札幌のJOPTが今後なくなる可能性は8割ほど（神崎さんの見立て）</p></div><p class="foot">12/10 JOPTcasaMTG</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">4｜残っているチケット</p><h2>余りは約500枚＋今回分約100枚</h2><table><tr class="hd"><th style="width:25%">区分</th><th style="width:25%">残り枚数</th><th style="width:25%">保有者</th><th style="width:25%">備考</th></tr><tr><td>1月分</td><td>60枚</td><td>41人</td><td>人数は要確認</td></tr><tr class="z"><td>9月分</td><td>421枚</td><td>142人</td><td>人数は要確認</td></tr><tr><td>前回・前々回計</td><td>約500枚</td><td>—</td><td>余り</td></tr><tr class="z"><td>今回分</td><td>約100枚</td><td>—</td><td>さらに上乗せ</td></tr></table><p class="sub">次回大会は9月見込みで、9月分は1年で使えなくなる。店舗で消化しても代金は青山さんの手元</p><p class="tag">要確認：1月分・9月分の保有人数</p></div><p class="foot">12/10 JOPTcasaMTG</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">5｜札幌開催時のディーラー</p><h2>札幌開催の壁はディーラー最大70人</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">ディーラーは最大70人必要</p><p class="s">小田さんの見込み</p></div></div><div class="row"><p class="no">02</p><div class="body"><p class="t">半数がホテルなら340万円</p><p class="s">ホテル代だけで（神崎さん）</p></div></div><div class="row"><p class="no">03</p><div class="body"><p class="t">宿泊費を抑える案</p><p class="s">Airbnbの活用、ホテル補助＋不足分は自己負担</p></div></div><div class="row"><p class="no">04</p><div class="body"><p class="t">応援を広げる</p><p class="s">旭川の店舗が協力表明。千歳の店舗やJOPT社員の増員も</p></div></div></div><p class="sub">casaと札幌ナインスリーだけでは解決できない（神崎さん）</p></div><p class="foot">12/10 JOPTcasaMTG</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">6｜ラシャの張り替え</p><h2>日程を詰めて開店前に張り替え</h2><div class="flow"><div class="step"><p class="lbl">いま</p><p class="txt">ラシャが今日到着。搬入方法は未定</p></div><x-shape class="arr"></x-shape><div class="step"><p class="lbl">10〜12日頃</p><p class="txt">小田さんが東京に戻り職人と日程相談</p></div><x-shape class="arr"></x-shape><div class="step dk"><p class="lbl">その数日後</p><p class="txt">開店前に渋谷から順に張り替え。1枚約1時間</p></div></div><p class="sub">手伝い：渋谷はみずき、上野は神崎さんとこたろう。さらに1週遅れるとJOPTが近づく</p><p class="tag">要確認：相談の時期、札幌の手伝い（神崎さん）</p></div><p class="foot">12/10 JOPTcasaMTG</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">7｜年末の東京JOPT</p><h2>東京JOPTはサテライトで協力</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">チケット好調、申込約2,600枚</p><p class="s">申込枠にプラス30〜40%付与（100枚で40枚）</p></div></div><div class="row"><p class="no">02</p><div class="body"><p class="t">サテライトは5,000〜8,000円</p><p class="s">高すぎるとの声を受け、卸値を下げ取りやすく</p></div></div><div class="row"><p class="no">03</p><div class="body"><p class="t">価格はcasa独自の判断</p><p class="s">価格をそろえる話はまずいため（神崎さん）</p></div></div><div class="row"><p class="no">04</p><div class="body"><p class="t">少なくとも約200枚は協力</p><p class="s">渋谷は来週から案、上野は20日ごろのアマテラス後</p></div></div></div><p class="sub">エントリーは十分入っており、年末のJOPTは開催できそう（小田さん）</p><p class="tag">要確認：上野のサテライト開始日</p></div><p class="foot">12/10 JOPTcasaMTG</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">ToDo</p><h2>誰が、いつまでに</h2><table><tr class="hd"><th style="width:62%">やること</th><th style="width:22%">担当</th><th style="width:16%">期限</th></tr><tr><td>JOPT札幌の件を会食後の席で話す</td><td>小田さん</td><td class="today">今日</td></tr><tr class="z"><td>JOPT札幌の方針を告知する</td><td>小田さん（JOPT側）</td><td class="today">明日</td></tr><tr><td>張り替え日程を職人と相談（時期要確認）</td><td>小田さん</td><td class="today">10〜12日ごろ</td></tr><tr class="z"><td>年末年始のサテライト日程を送る</td><td>神崎さん</td><td class="later">未定</td></tr><tr><td>購入枚数ごとの割引一覧を送る</td><td>小田さん（要確認）</td><td class="later">未定</td></tr><tr class="z"><td>張り替え日に各店舗へ責任者を置く</td><td>神崎さん</td><td class="today">張り替え当日</td></tr></table><p class="tag open">期限が未定の2件は、次回までに期限を決める</p></div><p class="foot">12/10 JOPTcasaMTG</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">用語のQ&A</p><h2>会議に出た言葉</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">JOPTとは？</p><p class="s">ポーカー大会の名前。</p></div></div><div class="row"><p class="no">02</p><div class="body"><p class="t">プライズとは？</p><p class="s">大会の賞（賞品・賞金）。</p></div></div><div class="row"><p class="no">03</p><div class="body"><p class="t">サテライトとは？</p><p class="s">大会参加権を賭けた予選。</p></div></div><div class="row"><p class="no">04</p><div class="body"><p class="t">DBIとは？</p><p class="s">答えはまだありません</p></div></div><div class="row"><p class="no">05</p><div class="body"><p class="t">ラシャとは？</p><p class="s">ポーカーテーブルに張る布。</p></div></div><div class="row"><p class="no">06</p><div class="body"><p class="t">JGフリーとは？</p><p class="s">答えはまだありません</p></div></div></div></div><p class="foot">12/10 JOPTcasaMTG</p><p class="pg"></p></section></div><div class="frame"><section class="gold"><div class="fit"><p class="eyebrow">まだ決まっていないこと</p><h2>次までに決めること</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">jokersの今後</p><p class="s">縮小するか、JGフリー・サテライトの権利が止まるか</p></div><p class="tag open">未決</p></div><div class="row"><p class="no">02</p><div class="body"><p class="t">札幌チケットの消化先</p><p class="s">店舗トナメ・1月末共催・店内チップ化のどれにするか</p></div><p class="tag open">未決</p></div><div class="row"><p class="no">03</p><div class="body"><p class="t">casa費用での札幌開催</p><p class="s">条件、JOPT名義の可否、casaの負担範囲</p></div><p class="tag open">未決</p></div><div class="row"><p class="no">04</p><div class="body"><p class="t">青山さんからの入金</p><p class="s">JOPTへのチケット代の入金があるか</p></div><p class="tag open">未決</p></div><div class="row"><p class="no">05</p><div class="body"><p class="t">9月開催時の期限切れ対応</p><p class="s">9月分チケットは1年で使えなくなる</p></div><p class="tag open">未決</p></div></div></div><p class="foot">12/10 JOPTcasaMTG</p><p class="pg"></p></section></div></div>
+<div id="bar"></div>
+<div id="hud"><span id="no"></span><button id="bp" aria-label="前へ">←</button><button id="bn" aria-label="次へ">→</button><button id="bg">一覧</button><button id="bf">全画面</button></div>
+<script>
+const fr=[...document.querySelectorAll('.frame')];let i=0;
+try{const h=parseInt(location.hash.slice(1));if(h>0&&h<=fr.length)i=h-1;}catch(e){}
+function layout(){
+ const grid=document.body.classList.contains('grid');
+ fr.forEach(f=>{
+  if(grid){f.style.left=f.style.top=f.style.width=f.style.height='';const k=f.clientWidth/1920;f.firstElementChild.style.transform='scale('+k+')';return;}
+  const W=innerWidth,H=innerHeight,k=Math.min(W/1920,H/1080);
+  f.style.width=1920*k+'px';f.style.height=1080*k+'px';f.style.left=(W-1920*k)/2+'px';f.style.top=(H-1080*k)/2+'px';
+  f.firstElementChild.style.transform='scale('+k+')';});
+}
+function show(n){i=Math.max(0,Math.min(fr.length-1,n));fr.forEach((f,j)=>f.classList.toggle('on',j===i));
+ document.getElementById('no').textContent=(i+1)+' / '+fr.length;document.getElementById('bar').style.width=((i+1)/fr.length*100)+'%';
+ history.replaceState(null,'','#'+(i+1));}
+function grid(on){document.body.classList.toggle('grid',on);document.getElementById('bg').textContent=on?'発表':'一覧';layout();if(!on)show(i);}
+document.getElementById('bn').onclick=e=>{e.stopPropagation();show(i+1)};
+document.getElementById('bp').onclick=e=>{e.stopPropagation();show(i-1)};
+document.getElementById('bg').onclick=e=>{e.stopPropagation();grid(!document.body.classList.contains('grid'))};
+document.getElementById('bf').onclick=e=>{e.stopPropagation();document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();};
+fr.forEach((f,j)=>f.addEventListener('click',()=>{if(document.body.classList.contains('grid')){i=j;grid(false);}else show(i+1);}));
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(fr.length-1);
+ else if(e.key==='f'||e.key==='F')document.getElementById('bf').click();
+ else if(e.key==='g'||e.key==='G'||e.key==='Escape')grid(e.key==='Escape'?false:!document.body.classList.contains('grid'));});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)show(i+(d<0?1:-1));tx=null;});
+addEventListener('resize',layout);layout();show(i);
+const hud=document.getElementById('hud');hud.classList.add('show');setTimeout(()=>hud.classList.remove('show'),2500);
+
+function fitAll(){document.querySelectorAll('.fit').forEach(el=>{el.style.transform='';el.style.width='';const max=el.parentElement.classList.contains('center')?824:792;const h=el.scrollHeight;if(h>max){const k=Math.max(.55,max/h);el.style.transform='scale('+k+')';el.style.width=(100/k)+'%';}});}
+fitAll();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);addEventListener('load',fitAll);
+</script></body></html>
