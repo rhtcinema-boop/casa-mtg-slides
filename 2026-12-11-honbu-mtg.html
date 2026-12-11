@@ -1,0 +1,162 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12/11 本部mtg</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0F1613;overflow:hidden;font-family:'Noto Sans JP','Hiragino Sans',sans-serif;}
+body{counter-reset:page;}
+p,h1,h2,h3{margin:0;} table{border-collapse:collapse;}
+x-shape{display:block;clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%);}
+x-icon{display:block;border-radius:50%;background:currentColor;}
+#deck{position:fixed;inset:0;}
+.frame{position:absolute;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .35s ease;}
+.frame.on{opacity:1;pointer-events:auto;}
+.frame section{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;}
+body.grid{overflow:auto;}
+body.grid #deck{position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;padding:16px;}
+body.grid .frame{position:relative;opacity:1;pointer-events:auto;aspect-ratio:16/9;border-radius:10px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4);}
+.on section .card,.on section .row,.on section .step,.on section .bar{animation:rise 450ms ease-out both;}
+#hud{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;align-items:center;color:#A9B5AE;font-size:14px;opacity:.0;transition:opacity .3s;}
+body:hover #hud,#hud.show{opacity:1;}
+#hud button{background:#1F3329;color:#F3EEE2;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer;}
+#bar{position:fixed;left:0;bottom:0;height:3px;background:#C8922E;transition:width .3s;}
+body.grid #bar{display:none;}
+section { counter-increment: page; box-sizing: border-box; padding: 128px 128px 160px; background: #F6F3EC; color: #1C2B27; font-family: 'Noto Sans JP', 'Hiragino Sans', Arial, sans-serif; display: flex; flex-direction: column; gap: 32px; }
+section.dark { background: #16261F; color: #F3EEE2; }
+section.gold { background: #E2B04A; color: #1C2B27; }
+section.center { justify-content: center; }
+
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 3px; color: #8C5E12; }
+.dark .eyebrow { color: #E2B04A; }
+.gold .eyebrow { color: #4A3208; }
+h1 { font-size: 120px; font-weight: 900; line-height: 1.15; }
+h2 { font-size: 64px; font-weight: 900; line-height: 1.25; }
+h3 { font-size: 32px; font-weight: 700; line-height: 1.4; }
+.lead { font-size: 44px; font-weight: 700; line-height: 1.4; }
+.dark .lead { color: #E2B04A; }
+.sub { font-size: 32px; line-height: 1.5; color: #4A5550; }
+.dark .sub { color: #BFCBC4; }
+.sub b { color: #1C2B27; }
+
+.foot { position: absolute; left: 128px; top: 952px; width: 1300px; font-size: 24px; color: #5E6863; }
+.pg { position: absolute; left: 1592px; top: 952px; width: 200px; font-size: 24px; color: #5E6863; text-align: right; font-family: 'Space Grotesk', Arial, sans-serif; }
+.pg::before { content: counter(page); }
+.dark .foot { color: #A9B5AE; }
+.dark .pg { color: #A9B5AE; }
+.gold .foot { color: #4A3208; }
+.gold .pg { color: #4A3208; }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.card { background: #FFFDF8; border: 2px solid #E3DBCA; border-radius: 24px; padding: 36px 40px; display: flex; flex-direction: column; gap: 14px; }
+.card.hi { border: 4px solid #C8922E; }
+.card.dk { background: #16261F; border: 2px solid #16261F; color: #F3EEE2; }
+.card .lbl { font-size: 24px; font-weight: 700; letter-spacing: 2px; color: #8C5E12; }
+.card.dk .lbl { color: #E2B04A; }
+.card .txt { font-size: 32px; line-height: 1.5; }
+.card .note { font-size: 24px; line-height: 1.5; color: #5E6863; }
+.card.dk .note { color: #BFCBC4; }
+
+.numrow { display: flex; align-items: flex-end; gap: 12px; }
+.num { font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 120px; font-weight: 700; line-height: 1; }
+.unit { font-size: 44px; font-weight: 700; line-height: 1.3; }
+.mid { font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.1; }
+.arr { width: 56px; height: 28px; background: #C8922E; flex: none; }
+.numrow .arr { margin-bottom: 24px; }
+
+.rows { display: flex; flex-direction: column; }
+.row { display: flex; gap: 36px; align-items: flex-start; padding: 22px 0; border-top: 2px solid #DDD4C2; }
+.row .no { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; color: #8C5E12; width: 80px; line-height: 1.3; }
+.row .body { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.row .t { font-size: 44px; font-weight: 700; line-height: 1.3; }
+.row .s { font-size: 32px; line-height: 1.5; color: #4A5550; }
+.gold .row { border-top: 2px solid #B9862C; }
+.gold .row .no { color: #4A3208; }
+.gold .row .s { color: #3A2A0A; }
+
+.kvs { display: flex; flex-direction: column; gap: 10px; }
+.kv { display: flex; gap: 24px; align-items: flex-start; }
+.kv .k { width: 130px; flex: none; font-size: 24px; font-weight: 700; color: #8C5E12; line-height: 2; }
+.kv .v { flex: 1; font-size: 32px; line-height: 1.5; }
+
+.tag { align-self: flex-start; font-size: 24px; font-weight: 700; background: #F1DDB0; color: #5C3B06; padding: 6px 20px; border-radius: 40px; }
+.tag.warn { background: #F5D3C6; color: #7A2A10; }
+
+.flow { display: flex; align-items: center; gap: 20px; }
+.step { flex: 1; background: #FFFDF8; border: 2px solid #E3DBCA; border-radius: 24px; padding: 32px 36px; display: flex; flex-direction: column; gap: 10px; }
+.step.dk { background: #16261F; border: 2px solid #16261F; color: #F3EEE2; }
+.step .lbl { font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 2px; color: #8C5E12; }
+.step.dk .lbl { color: #E2B04A; }
+.step .txt { font-size: 32px; line-height: 1.5; font-weight: 700; }
+
+.quote { font-size: 44px; font-weight: 700; line-height: 1.45; border-left: 8px solid #C8922E; padding-left: 36px; }
+
+.bars { display: flex; flex-direction: column; gap: 24px; }
+.bar { display: flex; align-items: center; gap: 32px; }
+.bar .name { width: 280px; flex: none; font-size: 32px; font-weight: 700; }
+.bar .track { flex: 1; height: 64px; background: #E6DFD0; border-radius: 12px; overflow: hidden; display: flex; }
+.bar .fill { height: 64px; background: #16261F; }
+.bar .fill.g { background: #C8922E; }
+.bar .val { width: 220px; flex: none; font-family: 'Space Grotesk', 'Noto Sans JP', Arial, sans-serif; font-size: 44px; font-weight: 700; text-align: right; }
+
+table { width: 100%; font-size: 32px; color: #1C2B27; }
+th { color: #F3EEE2; padding: 16px 24px; }
+td { padding: 16px 24px; }
+tr.hd { background: #16261F; }
+tr.z { background: #EFE8D9; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0px); } }
+.card { animation: rise 450ms ease-out both; }
+.row { animation: rise 450ms ease-out both; }
+.step { animation: rise 450ms ease-out both; }
+.bar { animation: rise 450ms ease-out both; }
+
+.tag.ok { background: #D7E9DC; color: #1F5A3A; }
+.tag.open { background: #F7E7C2; color: #5C3B06; }
+.gold .tag.open { background: #F6EBCF; color: #4A3208; }
+.row .tag { margin-top: 10px; flex: none; }
+.cols.top { align-items: start; }
+.alert { display: flex; align-items: center; gap: 24px; background: #F5D3C6; color: #7A2A10; border-radius: 20px; padding: 24px 32px; }
+.alert .ic { width: 40px; height: 40px; color: #7A2A10; flex: none; }
+.alert .at { font-size: 32px; font-weight: 700; line-height: 1.4; }
+.today { color: #1F6B45; }
+.later { color: #9A5B00; }
+.card.mute { background: #EFEBE2; border: 2px solid #E3DBCA; }
+
+.fit{display:flex;flex-direction:column;gap:32px;transform-origin:0 0;flex:none;}
+section.center .fit{gap:28px;}
+</style></head><body>
+<div id="deck"><div class="frame"><section class="dark center"><div class="fit"><p class="eyebrow">2026.12.11</p><h1>本部mtg</h1><p class="lead">覚書・人件費ロック決定、札幌集客策は継続検討</p><p class="sub">2026-12-11 20:50〜23:38｜上村さん・神崎さん</p></div></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">決まったこと</p><h2>今日決まった5つ</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">人件費計算機は明日からロック</p><p class="s">翌日23:59にロック。以後は上村さん・神崎さん・まゆかさんのみ編集</p></div><p class="tag ok">決定</p></div><div class="row"><p class="no">02</p><div class="body"><p class="t">上野日報は人件費計算機を直接参照</p><p class="s">写し間違いをなくす。上村さんが対応</p></div><p class="tag ok">決定</p></div><div class="row"><p class="no">03</p><div class="body"><p class="t">覚書の説明は神崎さんが現場で</p><p class="s">LINEだけにしない。送付先の整理も一任。最悪サインなしで進行</p></div><p class="tag ok">決定</p></div><div class="row"><p class="no">04</p><div class="body"><p class="t">アイテムカードは7日に1回まで</p><p class="s">えみさん了承済み（神崎さん報告）</p></div><p class="tag ok">決定</p></div><div class="row"><p class="no">05</p><div class="body"><p class="t">札幌休眠客約83人へおかえり施策</p><p class="s">残ポイントと失効日を送付。アミュリン＋次回割引券を付与</p></div><p class="tag ok">決定</p></div></div></div><p class="foot">12/11 本部mtg</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">1｜札幌新イベント</p><h2>参加費は5,000円前後が有力、決定は持ち越し</h2><div class="cols3"><div class="card"><p class="lbl">参考イベント</p><div class="numrow"><p class="mid">4,000</p><p class="unit">円</p></div><p class="txt">既存の参考イベントはエントリー4,000円</p><p class="note">プライズの数字は聞き取れず</p></div><div class="card"><p class="lbl">1万円以上</p><p class="txt">1部が一番儲かり、2部は半分が赤字（3オペ・業務委託系除く）</p></div><div class="card"><p class="lbl">神崎さん案</p><div class="numrow"><p class="mid">5,000</p><p class="unit">円</p></div><p class="txt">5,000円くらいが一番よさそう</p></div></div><p class="sub">上下の価格帯は予選・本選形式で。リエントリーが多ければ値上げも可</p><p class="tag">要確認：プライズの数字、「5だけ5,000円に変えて出す」の意味</p></div><p class="foot">12/11 本部mtg</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">2｜覚書（不正行為）</p><h2>覚書は全員送付済み、説明は現場で</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">キャッシャー全員にサイン</p><p class="s">渋谷・札幌で不正があったため（神崎さん方針）</p></div></div><div class="row"><p class="no">02</p><div class="body"><p class="t">11月日付で作成、過去分も対象</p><p class="s">上村さん側が認めたものは問題なしと記載したい</p></div></div><div class="row"><p class="no">03</p><div class="body"><p class="t">3人サインの認定案に上村さん異論</p><p class="s">3人は別会社で、関係ない人もいるため</p></div></div><div class="row"><p class="no">04</p><div class="body"><p class="t">札幌「やぶさん」は未送付</p><p class="s">メアドが名簿になく送れていない</p></div></div></div><p class="tag">要確認：「やぶさん」の名前、「来月から400,000以上で雇用」の対象・内容</p></div><p class="foot">12/11 本部mtg</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">3｜札幌リング</p><h2>札幌リングは分母づくりが先、施策は未決</h2><div class="cols3"><div class="card"><p class="lbl">上村さん</p><p class="txt">ボーナスを出してでも卓が立つ方が大事。早割客へポイント券など</p><p class="note">今はボーナスなしの時より悪い</p></div><div class="card"><p class="lbl">神崎さん</p><p class="txt">そもそも分母がない。Meta広告で開拓。今は渋谷の利益設計を真似る段階</p><p class="note">売上の90%が上位10%の客</p></div><div class="card"><p class="lbl">他店の施策</p><p class="txt">紹介割引、ハイハンド・ストフロのジャックポット、新規向けウェルカムパック</p><p class="note">平均参加人数が最多はオーシャン</p></div></div><p class="sub">現場から声が上がれば独自施策もやる（神崎さん）</p><p class="tag">要確認：リングバウンティ＋ジャックポット、インマネ者へのポイント額、100BB 50,000円</p></div><p class="foot">12/11 本部mtg</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">4｜Meta広告・訴求</p><h2>広告は初心者向け動画、全店共有で作る</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">全店共有の動画で制作</p><p class="s">背景の動画素材は店舗ごとに変更。制作は雨川さん</p></div></div><div class="row"><p class="no">02</p><div class="body"><p class="t">他店広告の長さ・構成を参考</p><p class="s">Meta広告ライブラリで確認。相談はクリエイティブのグループ</p></div></div><div class="row"><p class="no">03</p><div class="body"><p class="t">初心者向けの文言に</p><p class="s">BB等の用語なし。「スタッフが教えます」。紹介割引も含みを持たせて</p></div></div><div class="row"><p class="no">04</p><div class="body"><p class="t">予算は1日1,000〜3,000円の話</p><p class="s">ターゲットは半径・地域・年齢・興味で指定可</p></div></div></div><p class="sub">地図・営業時間はプロフィールに載せる</p><p class="tag">要確認：予算額、「市内最安」と書けるか</p></div><p class="foot">12/11 本部mtg</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">5｜ジョーカーズ・JOPT</p><h2>ジョーカーズのJOPT発行は制限の動き</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">JOPTサテ売上をジョーカーズが保持</p><p class="s">JOPTに入金なし。casa等もチケット代をジョーカーズへ</p></div></div><div class="row"><p class="no">02</p><div class="body"><p class="t">小田さんが12日夜に発表</p><p class="s">未付与チケットの対応。次回開催の話は止まっている</p></div></div><div class="row"><p class="no">03</p><div class="body"><p class="t">安いトナメ＋フリーアドオン</p><p class="s">集客はほぼインスタ、トナメ管理はポーカーウェブ</p></div></div><div class="row"><p class="no">04</p><div class="body"><p class="t">発行が止まれば客を呼べるかも</p><p class="s">上村さんの見立て</p></div></div></div></div><p class="foot">12/11 本部mtg</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">6｜人件費計算機・日報</p><h2>人件費は直接参照＋ロックで写しミスを防ぐ</h2><div class="flow"><div class="step"><p class="lbl">いま</p><p class="txt">計算機から日報へ写すとき金額がずれる</p></div><x-shape class="arr"></x-shape><div class="step"><p class="lbl">対策</p><p class="txt">上野の日報が計算機を直接参照</p></div><x-shape class="arr"></x-shape><div class="step dk"><p class="lbl">ロック</p><p class="txt">翌日23:59に固定、以後は3人のみ編集</p></div></div><p class="sub">POS：スワイプ感度を2か所修正済み、実機確認はまだ</p></div><p class="foot">12/11 本部mtg</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">7｜札幌の休眠客</p><h2>札幌の休眠客約83人に残ポイントを案内</h2><div class="cols3"><div class="card"><p class="lbl">休眠客</p><div class="numrow"><p class="num">約83</p><p class="unit">人</p></div><p class="txt">2ヶ月以上来ていない人</p></div><div class="card"><p class="lbl">残ポイント</p><div class="numrow"><p class="mid">約840,000</p><p class="unit">ポイント</p></div><p class="txt">休眠客に残っているポイント</p></div><div class="card"><p class="lbl">4月までに失効</p><div class="numrow"><p class="num">約30</p><p class="unit">人</p></div><p class="txt">来年4月までに失効するポイントを持つ人</p></div></div><p class="sub">店舗別にLINEで送れるかは未確認。渋谷は週間トナメ案内を毎週送る案</p></div><p class="foot">12/11 本部mtg</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">8｜ポップ</p><h2>ポップは赤白の二分と、ルール全掲載で</h2><div class="cols top"><div class="card"><p class="lbl">紅白ポカ合戦</p><div class="kvs"><div class="kv"><p class="k">配置</p><p class="v">真ん中で二分、左に赤・右に白キャラ</p></div><div class="kv"><p class="k">強調</p><p class="v">赤白をもっと強調</p></div><div class="kv"><p class="k">数字</p><p class="v">プライズ数字の向きは未決</p></div></div></div><div class="card dk"><p class="lbl">バカラ</p><div class="kvs"><div class="kv"><p class="k">ルール</p><p class="v">全部書く。詳細文は下に小さく</p></div><div class="kv"><p class="k">上部</p><p class="v">もっと広くする</p></div><div class="kv"><p class="k">雰囲気</p><p class="v">カジノっぽく。カードを絞る絵の案</p></div><div class="kv"><p class="k">副題案</p><p class="v">絞れ運命の1枚</p></div></div></div></div><p class="tag">要確認：主要デック、早割を直した4枚の扱い、4大会の詳細</p></div><p class="foot">12/11 本部mtg</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">ToDo</p><h2>誰が、いつまでに</h2><table><tr class="hd"><th style="width:62%">やること</th><th style="width:22%">担当</th><th style="width:16%">期限</th></tr><tr><td>人件費計算機の直接参照を上野の日報に組む</td><td>上村さん</td><td class="later">未定</td></tr><tr class="z"><td>未付与チケットの対応発表を確認する</td><td>未定</td><td class="today">12月12日夜</td></tr><tr><td>覚書の説明を現場にする</td><td>神崎さん</td><td class="later">未定</td></tr><tr class="z"><td>覚書の送付先に一人ずつ連絡する</td><td>神崎さん</td><td class="later">未定</td></tr><tr><td>札幌のMeta広告を回す</td><td>神崎さん</td><td class="later">未定</td></tr><tr class="z"><td>広告の構成・素材をクリエイティブで聞く</td><td>上村さん</td><td class="later">未定</td></tr><tr><td>日報の既存ロック機能を確認する</td><td>神崎さん</td><td class="later">未定</td></tr></table><p class="tag open">期限が未定の6件は、次回までに期限を決める</p></div><p class="foot">12/11 本部mtg</p><p class="pg"></p></section></div><div class="frame"><section class=""><div class="fit"><p class="eyebrow">用語のQ&A</p><h2>会議に出た言葉</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">フリーアドオンとは？</p><p class="s">スタックがある限り何度でも追加できる制度</p></div></div><div class="row"><p class="no">02</p><div class="body"><p class="t">CPLとは？</p><p class="s">去年やった大きいトーナメント</p></div></div><div class="row"><p class="no">03</p><div class="body"><p class="t">リングバウンティとは？</p><p class="s">リングの施策</p></div></div><div class="row"><p class="no">04</p><div class="body"><p class="t">Meta広告ライブラリとは？</p><p class="s">他社が出している広告を誰でも検索できる公開ツール</p></div></div><div class="row"><p class="no">05</p><div class="body"><p class="t">インプとは？</p><p class="s">インプレッション。投稿が表示された回数</p></div></div><div class="row"><p class="no">06</p><div class="body"><p class="t">ハイハンドとは？</p><p class="s">強い役が出たときに出る特典</p></div></div></div></div><p class="foot">12/11 本部mtg</p><p class="pg"></p></section></div><div class="frame"><section class="gold"><div class="fit"><p class="eyebrow">まだ決まっていないこと</p><h2>次までに決めること</h2><div class="rows"><div class="row"><p class="no">01</p><div class="body"><p class="t">札幌リングの施策全体</p><p class="s">ボーナス予算・ポイント券・競馬ゲーム置換・インマネ者ポイント</p></div><p class="tag open">未決</p></div><div class="row"><p class="no">02</p><div class="body"><p class="t">札幌新イベントの参加費</p><p class="s">5,000円前後が有力（神崎さん）</p></div><p class="tag open">未決</p></div><div class="row"><p class="no">03</p><div class="body"><p class="t">スタッフ報酬は歩合か固定か</p><p class="s">月間総レーキの歩合案。アウト額ごまかしの防止策も</p></div><p class="tag open">未決</p></div><div class="row"><p class="no">04</p><div class="body"><p class="t">ジョーカーズの発行制限</p><p class="s">小田さん案の行方</p></div><p class="tag open">未決</p></div><div class="row"><p class="no">05</p><div class="body"><p class="t">POS直送の運用開始時期</p><p class="s">日報のPOS直送はまだ運用していない</p></div><p class="tag open">未決</p></div></div></div><p class="foot">12/11 本部mtg</p><p class="pg"></p></section></div></div>
+<div id="bar"></div>
+<div id="hud"><span id="no"></span><button id="bp" aria-label="前へ">←</button><button id="bn" aria-label="次へ">→</button><button id="bg">一覧</button><button id="bf">全画面</button></div>
+<script>
+const fr=[...document.querySelectorAll('.frame')];let i=0;
+try{const h=parseInt(location.hash.slice(1));if(h>0&&h<=fr.length)i=h-1;}catch(e){}
+function layout(){
+ const grid=document.body.classList.contains('grid');
+ fr.forEach(f=>{
+  if(grid){f.style.left=f.style.top=f.style.width=f.style.height='';const k=f.clientWidth/1920;f.firstElementChild.style.transform='scale('+k+')';return;}
+  const W=innerWidth,H=innerHeight,k=Math.min(W/1920,H/1080);
+  f.style.width=1920*k+'px';f.style.height=1080*k+'px';f.style.left=(W-1920*k)/2+'px';f.style.top=(H-1080*k)/2+'px';
+  f.firstElementChild.style.transform='scale('+k+')';});
+}
+function show(n){i=Math.max(0,Math.min(fr.length-1,n));fr.forEach((f,j)=>f.classList.toggle('on',j===i));
+ document.getElementById('no').textContent=(i+1)+' / '+fr.length;document.getElementById('bar').style.width=((i+1)/fr.length*100)+'%';
+ history.replaceState(null,'','#'+(i+1));}
+function grid(on){document.body.classList.toggle('grid',on);document.getElementById('bg').textContent=on?'発表':'一覧';layout();if(!on)show(i);}
+document.getElementById('bn').onclick=e=>{e.stopPropagation();show(i+1)};
+document.getElementById('bp').onclick=e=>{e.stopPropagation();show(i-1)};
+document.getElementById('bg').onclick=e=>{e.stopPropagation();grid(!document.body.classList.contains('grid'))};
+document.getElementById('bf').onclick=e=>{e.stopPropagation();document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();};
+fr.forEach((f,j)=>f.addEventListener('click',()=>{if(document.body.classList.contains('grid')){i=j;grid(false);}else show(i+1);}));
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(fr.length-1);
+ else if(e.key==='f'||e.key==='F')document.getElementById('bf').click();
+ else if(e.key==='g'||e.key==='G'||e.key==='Escape')grid(e.key==='Escape'?false:!document.body.classList.contains('grid'));});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)show(i+(d<0?1:-1));tx=null;});
+addEventListener('resize',layout);layout();show(i);
+const hud=document.getElementById('hud');hud.classList.add('show');setTimeout(()=>hud.classList.remove('show'),2500);
+
+function fitAll(){document.querySelectorAll('.fit').forEach(el=>{el.style.transform='';el.style.width='';const max=el.parentElement.classList.contains('center')?824:792;const h=el.scrollHeight;if(h>max){const k=Math.max(.55,max/h);el.style.transform='scale('+k+')';el.style.width=(100/k)+'%';}});}
+fitAll();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);addEventListener('load',fitAll);
+</script></body></html>
